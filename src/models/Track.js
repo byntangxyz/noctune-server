@@ -29,6 +29,12 @@ const trackSchema = new mongoose.Schema(
     coverUrl: {
       type: String,
       trim: true,
+      required: true,
+    },
+    audioUrl: {
+      type: String,
+      trim: true,
+      required: true,
     },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
