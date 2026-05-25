@@ -1,10 +1,58 @@
 import Track from '../models/Track.js';
+import User from '../models/User.js';
 
 export const trackController = {
   async list(req, res, next) {
     try {
       const tracks = await Track.find().sort({ createdAt: -1 }).lean();
       res.json({ success: true, data: tracks });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async like(req, res, next) {
+    try {
+      const { trackId } = req.params;
+
+      const exists = await Track.exists({ _id: trackId });
+      if (!exists) {
+        return res.status(404).json({ success: false, message: 'Track not found' });
+      }
+
+      const user = await User.findByIdAndUpdate(
+        req.userId,
+        { $addToSet: { likedTracks: trackId } },
+        { new: true }
+      )
+        .select('likedTracks')
+        .lean();
+
+      return res.json({
+        success: true,
+        data: { liked: true, likedTracks: user?.likedTracks ?? [] },
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async unlike(req, res, next) {
+    try {
+      const { trackId } = req.params;
+
+      const user = await User.findByIdAndUpdate(
+        req.userId,
+        { $pull: { likedTracks: trackId } },
+        { new: true }
+      )
+        .select('likedTracks')
+        .lean();
+
+      return res.json({
+        success: true,
+        data: { liked: false, likedTracks: user?.likedTracks ?? [] },
+      });
     } catch (error) {
       next(error);
     }

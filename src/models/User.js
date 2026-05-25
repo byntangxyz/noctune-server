@@ -37,6 +37,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    likedTracks: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Track',
+      },
+    ],
   },
   {
     timestamps: true,
