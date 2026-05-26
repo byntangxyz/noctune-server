@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import authRoutes from './auths.js';
-import adminRoutes from './admins.js';
 import trackRoutes from './tracks.js';
 import playlistRoutes from './playlists.js';
 import artistRoutes from './artists.js';
@@ -20,7 +19,6 @@ router.get('/health', (req, res) => {
 });
 
 router.use('/auth', authRoutes);
-router.use('/admin', adminRoutes);
 router.use('/tracks', trackRoutes);
 router.use('/playlists', playlistRoutes);
 router.use('/artists', artistRoutes);

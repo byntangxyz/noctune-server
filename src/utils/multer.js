@@ -75,7 +75,7 @@ const imageFilter = (req, file, cb) => {
     return cb(null, true);
   }
 
-  if (file.fieldname === 'playlistCover') {
+  if (file.fieldname === 'playlistCover' || file.fieldname === 'avatar') {
     const allowed = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowed.includes(file.mimetype)) {
       return cb(new Error('Only JPG, PNG, or WEBP images are allowed'));
@@ -84,8 +84,7 @@ const imageFilter = (req, file, cb) => {
     return cb(null, true);
   }
 
-    return cb(new Error('Invalid upload field'));
-  };
+  return cb(new Error('Invalid upload field'));
 };
 
 export const uploadAvatar = multer({
