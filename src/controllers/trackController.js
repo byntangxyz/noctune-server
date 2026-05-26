@@ -11,6 +11,25 @@ export const trackController = {
     }
   },
 
+  async listLiked(req, res, next) {
+    try {
+      const user = await User.findById(req.userId)
+        .select('likedTracks')
+        .populate('likedTracks')
+        .lean();
+
+      if (!user) {
+        return res
+          .status(404)
+          .json({ success: false, message: 'User not found' });
+      }
+
+      return res.json({ success: true, data: user.likedTracks || [] });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   async like(req, res, next) {
     try {
       const { trackId } = req.params;

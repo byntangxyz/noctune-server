@@ -13,6 +13,28 @@ export const playlistController = {
     }
   },
 
+  async getById(req, res, next) {
+    try {
+      const { playlistId } = req.params;
+      const playlist = await Playlist.findOne({
+        _id: playlistId,
+        user: req.userId,
+      })
+        .populate('tracks')
+        .lean();
+
+      if (!playlist) {
+        return res
+          .status(404)
+          .json({ success: false, message: 'Playlist not found' });
+      }
+
+      return res.json({ success: true, data: playlist });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   async create(req, res, next) {
     try {
       const { name, description } = req.body;

@@ -6,6 +6,7 @@ import { uploadPlaylistCover } from '../utils/multer.js';
 const router = Router();
 
 router.get('/', auth, playlistController.list);
+router.get('/:playlistId', auth, playlistController.getById);
 router.post(
   '/',
   auth,
