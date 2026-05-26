@@ -7,6 +7,7 @@ import { uploadTrackAssets } from '../utils/multer.js';
 const router = Router();
 
 router.get('/', trackController.list);
+router.post('/by-ids', trackController.byIds);
 router.get('/liked', auth, trackController.listLiked);
 router.post(
   '/',

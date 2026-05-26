@@ -14,5 +14,7 @@ router.post(
   playlistController.create
 );
 router.post('/:playlistId/tracks', auth, playlistController.addTrack);
+router.delete('/:playlistId/tracks', auth, playlistController.removeTrack);
+router.delete('/:playlistId', auth, playlistController.deletePlaylist);
 
 export default router;

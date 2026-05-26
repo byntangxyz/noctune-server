@@ -2,6 +2,19 @@ import Track from '../models/Track.js';
 import User from '../models/User.js';
 
 export const trackController = {
+  async byIds(req, res, next) {
+    try {
+      const { ids } = req.body;
+      if (!Array.isArray(ids) || !ids.length) {
+        return res.json({ success: true, data: [] });
+      }
+      const tracks = await Track.find({ _id: { $in: ids } }).lean();
+      return res.json({ success: true, data: tracks });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   async list(req, res, next) {
     try {
       const tracks = await Track.find().sort({ createdAt: -1 }).lean();
