@@ -15,15 +15,22 @@ export const playlistController = {
 
   async create(req, res, next) {
     try {
-      const { name } = req.body;
+      const { name, description } = req.body;
       if (!name) {
         return res
           .status(400)
           .json({ success: false, message: 'Playlist name is required' });
       }
 
+      const coverFile = req.file;
+      const coverUrl = coverFile
+        ? `/uploads/playlists/${coverFile.filename}`
+        : '';
+
       const playlist = await Playlist.create({
         name,
+        description,
+        coverUrl,
         user: req.userId,
       });
 
@@ -46,7 +53,9 @@ export const playlistController = {
 
       const exists = await Track.exists({ _id: trackId });
       if (!exists) {
-        return res.status(404).json({ success: false, message: 'Track not found' });
+        return res
+          .status(404)
+          .json({ success: false, message: 'Track not found' });
       }
 
       const playlist = await Playlist.findOneAndUpdate(
@@ -56,7 +65,9 @@ export const playlistController = {
       ).lean();
 
       if (!playlist) {
-        return res.status(404).json({ success: false, message: 'Playlist not found' });
+        return res
+          .status(404)
+          .json({ success: false, message: 'Playlist not found' });
       }
 
       return res.json({ success: true, data: playlist });

@@ -28,7 +28,10 @@ export const adminController = {
         removeFile(audioFile);
         return res
           .status(400)
-          .json({ success: false, message: 'Cover and audio files are required' });
+          .json({
+            success: false,
+            message: 'Cover and audio files are required',
+          });
       }
 
       if (coverFile.size > 5 * 1024 * 1024) {
@@ -36,7 +39,10 @@ export const adminController = {
         removeFile(audioFile);
         return res
           .status(400)
-          .json({ success: false, message: 'Cover image must be 5MB or smaller' });
+          .json({
+            success: false,
+            message: 'Cover image must be 5MB or smaller',
+          });
       }
 
       const coverUrl = `/uploads/covers/${coverFile.filename}`;

@@ -17,7 +17,9 @@ export const trackController = {
 
       const exists = await Track.exists({ _id: trackId });
       if (!exists) {
-        return res.status(404).json({ success: false, message: 'Track not found' });
+        return res
+          .status(404)
+          .json({ success: false, message: 'Track not found' });
       }
 
       const user = await User.findByIdAndUpdate(
