@@ -5,6 +5,7 @@ import playlistRoutes from './playlists.js';
 import artistRoutes from './artists.js';
 import albumRoutes from './albums.js';
 import searchRoutes from './search.js';
+import adminRoutes from './admins.js';
 
 const router = Router();
 
@@ -24,5 +25,6 @@ router.use('/playlists', playlistRoutes);
 router.use('/artists', artistRoutes);
 router.use('/albums', albumRoutes);
 router.use('/search', searchRoutes);
+router.use('/admin', adminRoutes);
 
 export default router;
