@@ -168,3 +168,30 @@ export const getSessionUser = async (userId) => {
 
   return user;
 };
+
+export const updateProfile = async (userId, { name, username, email, avatarUrl }) => {
+  const updateFields = {};
+  if (name !== undefined) updateFields.name = name.trim();
+  if (username !== undefined) updateFields.username = username.trim().toLowerCase();
+  if (email !== undefined) updateFields.email = email.trim().toLowerCase();
+  if (avatarUrl !== undefined) updateFields.avatarUrl = avatarUrl;
+
+  if (updateFields.username || updateFields.email) {
+    const existing = await User.findOne({
+      _id: { $ne: userId },
+      $or: [
+        ...(updateFields.username ? [{ username: updateFields.username }] : []),
+        ...(updateFields.email ? [{ email: updateFields.email }] : []),
+      ],
+    }).lean();
+
+    if (existing) {
+      throw createError(409, 'Username or email already in use');
+    }
+  }
+
+  await User.updateOne({ _id: userId }, { $set: updateFields });
+  const user = await getPublicUser(userId);
+
+  return user;
+};

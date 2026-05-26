@@ -3,6 +3,7 @@ import {
   loginUser,
   refreshSession,
   registerUser,
+  updateProfile,
 } from '../services/authService.js';
 
 const accessCookieName = 'noctune_access';
@@ -91,5 +92,26 @@ export const authController = {
   async logout(req, res) {
     clearAuthCookies(res);
     res.json({ success: true, data: { message: 'Logged out' } });
+  },
+
+  async updateProfile(req, res, next) {
+    try {
+      const { name, username, email } = req.body;
+      const avatarFile = req.file;
+      const avatarUrl = avatarFile
+        ? `/uploads/avatars/${avatarFile.filename}`
+        : undefined;
+
+      const user = await updateProfile(req.userId, {
+        name,
+        username,
+        email,
+        avatarUrl,
+      });
+
+      return res.json({ success: true, data: { user } });
+    } catch (error) {
+      next(error);
+    }
   },
 };

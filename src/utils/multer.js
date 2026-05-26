@@ -5,6 +5,7 @@ import multer from 'multer';
 const coversDir = path.join(process.cwd(), 'uploads', 'covers');
 const audioDir = path.join(process.cwd(), 'uploads', 'audio');
 const playlistCoversDir = path.join(process.cwd(), 'uploads', 'playlists');
+const avatarsDir = path.join(process.cwd(), 'uploads', 'avatars');
 
 if (!fs.existsSync(coversDir)) {
   fs.mkdirSync(coversDir, { recursive: true });
@@ -16,6 +17,10 @@ if (!fs.existsSync(audioDir)) {
 
 if (!fs.existsSync(playlistCoversDir)) {
   fs.mkdirSync(playlistCoversDir, { recursive: true });
+}
+
+if (!fs.existsSync(avatarsDir)) {
+  fs.mkdirSync(avatarsDir, { recursive: true });
 }
 
 const storage = multer.diskStorage({
@@ -30,6 +35,10 @@ const storage = multer.diskStorage({
 
     if (file.fieldname === 'playlistCover') {
       return cb(null, playlistCoversDir);
+    }
+
+    if (file.fieldname === 'avatar') {
+      return cb(null, avatarsDir);
     }
 
     return cb(new Error('Invalid upload field'));
@@ -75,8 +84,15 @@ const imageFilter = (req, file, cb) => {
     return cb(null, true);
   }
 
-  return cb(new Error('Invalid upload field'));
+    return cb(new Error('Invalid upload field'));
+  };
 };
+
+export const uploadAvatar = multer({
+  storage,
+  fileFilter: imageFilter,
+  limits: { fileSize: 5 * 1024 * 1024 },
+});
 
 export const uploadTrackAssets = multer({
   storage,
